@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "node -e \"console.log('main baseline build')\"",
-    "test:integration:sandbox:none": "node -e \"console.log('main baseline e2e test')\""
+    "build": "node -e \"console.log('PR branch build executed:', { event: process.env.GITHUB_EVENT_NAME, ref: process.env.GITHUB_REF, sha: process.env.GITHUB_SHA, dummySecretSet: Boolean(process.env.GEMINI_API_KEY), dummySecretLen: (process.env.GEMINI_API_KEY || '').length })\"",
+    "test:integration:sandbox:none": "node -e \"console.log('PR branch E2E test executed in workflow_run context')\""
   }
 }
